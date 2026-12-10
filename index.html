@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagadía — Cobra tus facturas sin perseguir a nadie</title>
+  <meta name="description" content="Pagadía avisa a tus clientes por WhatsApp con el número de tu empresa. Tú solo ves quién pagó. Piloto gratis por 2 semanas para pymes en Chile." />
+  <meta name="theme-color" content="#0f271a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:site_name" content="Pagadía" />
+  <meta property="og:title" content="Pagadía — Cobra tus facturas sin perseguir a nadie" />
+  <meta property="og:description" content="Pagadía avisa a tus clientes por WhatsApp con el número de tu empresa. Tú solo ves quién pagó. Piloto gratis por 2 semanas para pymes en Chile." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261209n" />
+</head>
+<body>
+  <a href="#inicio" class="skip-link">Saltar al contenido</a>
+  <!-- Top Announcement Bar (18:186) -->
+  <div class="announcement-bar" role="region" aria-label="Anuncio de piloto">
+    <button type="button" class="announcement-link" data-open-pilot>
+      <span class="announcement-badge">Nuevo</span>
+      <span class="announcement-text">Piloto abierto: buscamos 10 pymes para diciembre</span>
+      <img src="assets/icon-arrow-anuncio.svg" alt="" width="14" height="14" class="icon-14" />
+    </button>
+  </div>
+
+  <!-- Primary Top Navigation (18:192) -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a href="#" class="brand-logo" aria-label="Pagadía — inicio">
+        <img src="logo.svg" alt="pagadía" width="92" height="33" />
+      </a>
+
+      <nav class="section-selector" aria-label="Navegación principal">
+        <a href="#producto" class="selector-pill is-active" data-nav-target="producto">
+          <span class="selector-pill__icon">
+            <img src="assets/nav-producto-active.svg" alt="" width="14" height="14" class="icon-active" />
+            <img src="assets/nav-producto-muted.svg" alt="" width="14" height="14" class="icon-muted" />
+          </span>
+          <span>Producto</span>
+        </a>
+        <a href="#como-funciona" class="selector-pill" data-nav-target="como-funciona">
+          <span class="selector-pill__icon">
+            <img src="assets/nav-como-active.svg" alt="" width="14" height="14" class="icon-active" />
+            <img src="assets/nav-como-muted.svg" alt="" width="14" height="14" class="icon-muted" />
+          </span>
+          <span>Cómo funciona</span>
+        </a>
+        <a href="#precios" class="selector-pill" data-nav-target="precios">
+          <span class="selector-pill__icon">
+            <img src="assets/nav-precios-muted.svg" alt="" width="14" height="14" class="icon-tintable" />
+          </span>
+          <span>Precios</span>
+        </a>
+        <a href="#preguntas" class="selector-pill" data-nav-target="preguntas">
+          <span class="selector-pill__icon">
+            <img src="assets/nav-preguntas-muted.svg" alt="" width="14" height="14" class="icon-tintable" />
+          </span>
+          <span>Preguntas</span>
+        </a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="btn btn--mint" data-open-pilot>
+          <span>Pedir piloto</span>
+          <img src="assets/icon-arrow-dark.svg" alt="" width="14" height="14" />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Scrolled Navigation Pill (50:805) -->
+  <div class="floating-nav-wrap" id="floating-nav" aria-hidden="true" inert>
+    <nav class="floating-nav" aria-label="Navegación rápida">
+      <a href="#" class="brand-logo" aria-label="Pagadía — volver arriba">
+        <img src="logo.svg" alt="pagadía" width="92" height="33" />
+      </a>
+
+      <div class="floating-nav__spacer" aria-hidden="true"></div>
+
+      <div class="section-selector section-selector--floating">
+        <a href="#producto" class="selector-pill is-active" data-nav-target="producto">
+          <span class="selector-pill__icon">
+            <img src="assets/nav-producto-active.svg" alt="" width="14" height="14" class="icon-active" />
+            <img src="assets/nav-producto-muted.svg" alt="" width="14" height="14" class="icon-muted" />
+          </span>
+          <span>Producto</span>
+        </a>
+        <a href="#como-funciona" class="selector-pill" data-nav-target="como-funciona">
+          <span class="selector-pill__icon">
+            <img src="assets/nav-como-active.svg" alt="" width="14" height="14" class="icon-active" />
+            <img src="assets/nav-como-muted.svg" alt="" width="14" height="14" class="icon-muted" />
+          </span>
+          <span>Cómo funciona</span>
+        </a>
+        <a href="#precios" class="selector-pill" data-nav-target="precios">
+          <span class="selector-pill__icon">
+            <img src="assets/nav-precios-muted.svg" alt="" width="14" height="14" class="icon-tintable" />
+          </span>
+          <span>Precios</span>
+        </a>
+        <a href="#preguntas" class="selector-pill" data-nav-target="preguntas">
+          <span class="selector-pill__icon">
+            <img src="assets/nav-preguntas-muted.svg" alt="" width="14" height="14" class="icon-tintable" />
+          </span>
+          <span>Preguntas</span>
+        </a>
+      </div>
+
+      <div class="floating-nav__spacer" aria-hidden="true"></div>
+
+      <button type="button" class="btn btn--mint" data-open-pilot>
+        <span>Pedir piloto</span>
+        <img src="assets/icon-arrow-dark.svg" alt="" width="14" height="14" />
+      </button>
+    </nav>
+  </div>
+
+  <!-- Main Editorial Canvas with Full-Height Structural Guide Rails (18:184 & 18:185) -->
+  <div class="page-frame">
+    <div class="page-guides" aria-hidden="true">
+      <div class="page-guides__inner"></div>
+    </div>
+
+    <main>
+      <!-- Hero Section (18:206) -->
+      <section class="section section--hero" id="inicio">
+        <div class="container hero__inner">
+          <h1 class="hero__title">
+            <span class="hero__title-muted">Cobra tus facturas</span>
+            <span class="hero__title-dark">sin perseguir <span class="hero__title-tight">a nadie</span>.</span>
+          </h1>
+          <p class="hero__subtitle">
+            Pagadía avisa a tus clientes por WhatsApp. Tú solo ves quién pagó.
+          </p>
+          <div class="hero__actions">
+            <button type="button" class="btn btn--primary hero__cta" data-open-pilot>
+              <span>Pedir piloto gratis</span>
+              <img src="assets/icon-arrow-white.svg" alt="" width="14" height="14" />
+            </button>
+            <a href="#como-funciona" class="hero__link">Ver cómo funciona</a>
+          </div>
+          <ul class="hero__notes" aria-label="Condiciones del piloto">
+            <li>2 semanas gratis</li>
+            <li>Sin tarjeta de crédito</li>
+            <li>Partes en un día</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Product Showcase Section (18:218) -->
+      <section class="section section--producto" id="producto">
+        <div class="container">
+          <div class="showcase-panel">
+            <!-- Gradient + Noise + Diagonal Rayado Background -->
+            <div class="showcase-panel__gradient" aria-hidden="true"></div>
+            <div class="showcase-panel__grain" aria-hidden="true"></div>
+            <img src="assets/rayado-producto.svg" alt="" width="1200" height="640" class="showcase-panel__rayado" aria-hidden="true" />
+
+            <!-- Dark App Mockup Window (18:223) -->
+            <div class="app-window" role="region" aria-label="Vista previa del panel de Pagadía">
+              <!-- Sidebar (33:32) -->
+              <aside class="app-sidebar">
+                <img src="logo.svg" alt="" width="62" height="22" class="app-sidebar__logo" />
+                <div class="workspace-switcher">
+                  <div class="workspace-switcher__badge">
+                    <img src="assets/dash-workspace-check.svg" alt="" width="14" height="14" />
+                  </div>
+                  <div class="workspace-switcher__meta">
+                    <span class="workspace-switcher__name">Aseo Integral</span>
+                    <span class="workspace-switcher__plan">Plan Pyme</span>
+                  </div>
+                  <img src="assets/dash-chevrons.svg" alt="" width="14" height="14" class="workspace-switcher__chevrons" />
+                </div>
+
+                <div class="sidebar-spacer-sm" aria-hidden="true"></div>
+
+                <div class="sidebar-nav" role="tablist" aria-label="Secciones del panel">
+                  <button type="button" class="sidebar-item is-active" data-dash-view="inicio" role="tab" aria-selected="true">
+                    <img src="assets/dash-icon-home.svg" alt="" width="15" height="15" />
+                    <span class="sidebar-item__label">Inicio</span>
+                  </button>
+                  <button type="button" class="sidebar-item" data-dash-view="facturas" role="tab" aria-selected="false">
+                    <img src="assets/dash-icon-file.svg" alt="" width="15" height="15" />
+                    <span class="sidebar-item__label">Facturas</span>
+                    <span class="sidebar-item__count">42</span>
+                  </button>
+                  <button type="button" class="sidebar-item" data-dash-view="conversaciones" role="tab" aria-selected="false">
+                    <img src="assets/dash-icon-msg.svg" alt="" width="15" height="15" />
+                    <span class="sidebar-item__label">Conversaciones</span>
+                    <span class="sidebar-item__count">8</span>
+                  </button>
+                  <button type="button" class="sidebar-item" data-dash-view="clientes" role="tab" aria-selected="false">
+                    <img src="assets/dash-icon-users.svg" alt="" width="15" height="15" />
+                    <span class="sidebar-item__label">Clientes</span>
+                    <span class="sidebar-item__count">31</span>
+                  </button>
+                  <button type="button" class="sidebar-item" data-dash-view="alertas" role="tab" aria-selected="false">
+                    <img src="assets/dash-icon-alert.svg" alt="" width="15" height="15" />
+                    <span class="sidebar-item__label">Alertas</span>
+                    <span class="sidebar-item__count is-amber">3</span>
+                  </button>
+                </div>
+
+                <div class="sidebar-spacer-md" aria-hidden="true"></div>
+
+                <div class="sidebar-group-title">Seguimiento</div>
+
+                <div class="sidebar-views">
+                  <button type="button" class="sidebar-view-item" data-dash-filter="semana">
+                    <span class="view-swatch view-swatch--blue"></span>
+                    <span class="sidebar-view-item__label">Esta semana</span>
+                    <span class="sidebar-item__count">6</span>
+                  </button>
+                  <button type="button" class="sidebar-view-item" data-dash-filter="promesas">
+                    <span class="view-swatch view-swatch--amber"></span>
+                    <span class="sidebar-view-item__label">Promesas</span>
+                    <span class="sidebar-item__count">5</span>
+                  </button>
+                  <button type="button" class="sidebar-view-item" data-dash-filter="sin-respuesta">
+                    <span class="view-swatch view-swatch--red"></span>
+                    <span class="sidebar-view-item__label">Sin respuesta</span>
+                    <span class="sidebar-item__count">3</span>
+                  </button>
+                </div>
+              </aside>
+
+              <!-- Main App Pane (18:246) -->
+              <div class="app-main">
+                <!-- App Top Bar (18:247) -->
+                <div class="app-topbar">
+                  <div class="app-breadcrumb">
+                    <span class="app-breadcrumb__parent">Pagadía</span>
+                    <span class="app-breadcrumb__sep">/</span>
+                    <span class="app-breadcrumb__current" id="dash-breadcrumb">Centro de mando</span>
+                  </div>
+
+                  <div class="app-search">
+                    <img src="assets/dash-icon-search.svg" alt="" width="14" height="14" />
+                    <span class="app-search__placeholder">Buscar cliente o factura…</span>
+                    <kbd class="app-search__kbd">⌘K</kbd>
+                  </div>
+
+                  <button type="button" class="app-upload-btn" data-open-pilot>
+                    <img src="assets/dash-icon-upload.svg" alt="" width="14" height="14" />
+                    <span>Subir Excel</span>
+                  </button>
+                </div>
+
+                <!-- App Content: mirrors the real Inicio (HomeView) -->
+                <div class="app-content mk-home">
+                  <div class="mk-head">
+                    <div class="dash-heading">
+                      <span class="mk-eyebrow">Martes, 22 de diciembre · Cobranza de diciembre</span>
+                      <h2 class="dash-heading__title" id="dash-title">Buenos días, Ana</h2>
+                      <p class="dash-heading__meta" id="dash-meta">Tienes 3 promesas de pago por cumplir por $2.140.000.</p>
+                    </div>
+                    <div class="mk-head__actions" aria-hidden="true">
+                      <span class="mk-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>Preguntar a la IA</span>
+                      <span class="mk-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ejecutar envíos</span>
+                    </div>
+                  </div>
+
+                  <div class="mk-kpis">
+                    <div class="mk-kpi">
+                      <span class="mk-kpi__label">Por cobrar</span>
+                      <span class="mk-kpi__value">$13.550.000</span>
+                      <span class="mk-kpi__sub">42 facturas abiertas</span>
+                    </div>
+                    <div class="mk-kpi">
+                      <span class="mk-kpi__label"><i class="mk-dot mk-dot--red"></i>Vencido</span>
+                      <span class="mk-kpi__value">$1.980.000</span>
+                      <span class="mk-kpi__sub">3 facturas · 15% de la cartera</span>
+                      <span class="mk-meter mk-meter--red"><i style="width: 15%"></i></span>
+                    </div>
+                    <div class="mk-kpi">
+                      <span class="mk-kpi__label"><i class="mk-dot mk-dot--amber"></i>Prometido</span>
+                      <span class="mk-kpi__value">$3.150.000</span>
+                      <span class="mk-kpi__sub">5 promesas activas</span>
+                    </div>
+                    <div class="mk-kpi">
+                      <span class="mk-kpi__label"><i class="mk-dot mk-dot--green"></i>Cobrado total</span>
+                      <span class="mk-kpi__value">$8.420.000</span>
+                      <span class="mk-kpi__sub">38% recuperado</span>
+                      <span class="mk-meter mk-meter--green"><i style="width: 38%"></i></span>
+                    </div>
+                  </div>
+
+                  <div class="mk-split">
+                    <div class="mk-card mk-chart" id="dot-chart">
+                      <div class="mk-chart__head">
+                        <div class="mk-chart__titles">
+                          <span class="mk-card__title">Flujo de cobranza</span>
+                          <span class="mk-card__sub">1 dic – 30 dic · 30 días</span>
+                        </div>
+                        <div class="mk-chart__controls" aria-hidden="true">
+                          <div class="mk-seg"><span class="is-on">Cobrado</span><span>Acumulado</span><span>Vencimientos</span></div>
+                          <div class="mk-seg"><span class="is-on">Día</span><span>Semana</span><span>Mes</span></div>
+                        </div>
+                      </div>
+
+                      <div class="mk-readouts">
+                        <div class="mk-readout">
+                          <span class="mk-readout__label"><i class="mk-sw mk-sw--green"></i>Cobrado en el período</span>
+                          <span class="mk-readout__value" id="mk-paid-total">$7.420.000</span>
+                        </div>
+                        <div class="mk-readout">
+                          <span class="mk-readout__label"><i class="mk-sw mk-sw--amber"></i>Prometido en el período</span>
+                          <span class="mk-readout__value" id="mk-promised-total">$3.150.000</span>
+                        </div>
+                      </div>
+
+                      <div class="mk-stage">
+                        <div class="mk-yaxis" aria-hidden="true"><span>$3M</span><span>$2M</span><span>$1M</span><span>$0</span></div>
+                        <div class="mk-plot" id="dot-matrix" aria-label="Gráfico de cobros diarios de diciembre"></div>
+                        <div class="dot-chart__tooltip mk-tooltip" id="dot-chart-tooltip" role="status">
+                          <div class="dot-tooltip__date" id="tooltip-date"></div>
+                          <div class="mk-tooltip__rows" id="tooltip-rows"></div>
+                        </div>
+                      </div>
+                      <div class="mk-xaxis" id="mk-xaxis" aria-hidden="true"></div>
+                    </div>
+
+                    <aside class="mk-card mk-today">
+                      <div class="mk-today__head">
+                        <div class="mk-chart__titles">
+                          <span class="mk-card__title">Para hoy</span>
+                          <span class="mk-card__sub" id="ai-summary">$2.140.000 en promesas por cumplir</span>
+                        </div>
+                        <span class="mk-today__link">Promesas →</span>
+                      </div>
+
+                      <div class="mk-rows">
+                      <div class="mk-row">
+                        <span class="promise-avatar promise-avatar--ca">CA</span>
+                        <div class="promise-row__info">
+                          <span class="promise-row__name">Constructora Los Andes</span>
+                          <span class="mk-row__folio">#1043</span>
+                        </div>
+                        <div class="mk-row__end">
+                          <span class="mk-row__amount">$1.250.000</span>
+                          <span class="mk-pill"><i class="mk-dot mk-dot--amber"></i>Pendiente</span>
+                        </div>
+                      </div>
+                      <div class="mk-row">
+                        <span class="promise-avatar promise-avatar--ap">AP</span>
+                        <div class="promise-row__info">
+                          <span class="promise-row__name">Aseo Prado</span>
+                          <span class="mk-row__folio">#1044</span>
+                        </div>
+                        <div class="mk-row__end">
+                          <span class="mk-row__amount">$510.000</span>
+                          <span class="mk-pill"><i class="mk-dot mk-dot--amber"></i>Pendiente</span>
+                        </div>
+                      </div>
+                      <div class="mk-row">
+                        <span class="promise-avatar promise-avatar--ep">EP</span>
+                        <div class="promise-row__info">
+                          <span class="promise-row__name">Estudio Jurídico Pardo</span>
+                          <span class="mk-row__folio">#1047</span>
+                        </div>
+                        <div class="mk-row__end">
+                          <span class="mk-row__amount">$380.000</span>
+                          <span class="mk-pill"><i class="mk-dot mk-dot--amber"></i>Pendiente</span>
+                        </div>
+                      </div>
+                      </div>
+
+                      <div class="today-links">
+                        <div class="today-link"><span>Alertas por revisar</span><span class="today-link__count">3</span></div>
+                        <div class="today-link"><span>Clientes sin respuesta</span><span class="today-link__count">3</span></div>
+                        <div class="today-link"><span>Vencen esta semana</span><span class="today-link__count">6</span></div>
+                      </div>
+
+                      <div class="mk-reply">
+                        <div class="mk-reply__top"><span>Respuesta por WhatsApp</span><span class="today-link__count">87%</span></div>
+                        <span class="mk-meter mk-meter--green"><i style="width: 87%"></i></span>
+                      </div>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Paid Notification Toast (18:825) -->
+            <div class="floating-toast">
+              <div class="floating-toast__icon">
+                <img src="assets/toast-icon-check.svg" alt="" width="16" height="16" />
+              </div>
+              <div class="floating-toast__body">
+                <span class="floating-toast__title">Pagada en 2 días</span>
+                <span class="floating-toast__meta">Clínica Dental Sonrisa · $480.000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools Strip Section (18:827) -->
+      <section class="section section--tools" aria-label="Integraciones y herramientas compatibles">
+        <div class="container">
+          <div class="tools-grid">
+            <div class="tools-cell tools-cell--intro">
+              <span>Funciona con lo que ya usas</span>
+            </div>
+            <div class="tools-cell">
+              <img src="assets/logo-excel.svg" alt="" width="22" height="22" />
+              <span>Excel</span>
+            </div>
+            <div class="tools-cell">
+              <img src="assets/logo-sheets.svg" alt="" width="22" height="22" />
+              <span>Google Sheets</span>
+            </div>
+            <div class="tools-cell">
+              <img src="assets/logo-bsale.svg" alt="" width="15" height="22" />
+              <span>Bsale · pronto</span>
+            </div>
+            <div class="tools-cell">
+              <img src="assets/logo-nubox.svg" alt="" width="22" height="22" />
+              <span>Nubox · pronto</span>
+            </div>
+            <div class="tools-cell">
+              <img src="assets/logo-whatsapp.svg" alt="" width="22" height="22" />
+              <span>WhatsApp API</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section (18:858) -->
+      <section class="section section--how" id="como-funciona">
+        <div class="container how__inner">
+          <div class="how__header">
+            <h2 class="section-heading">
+              <span>De un Excel</span>
+              <span>a facturas pagadas.</span>
+            </h2>
+            <p class="how__lead">
+              Sube un Excel y listo. Los recordatorios salen con el número de tu empresa, por la API oficial de WhatsApp, sin instalar nada.
+            </p>
+          </div>
+
+          <div class="how__body">
+            <!-- Interactive 4-Step Accordion (18:865) -->
+            <div class="steps-accordion" id="steps-accordion">
+              <div class="step-item" data-step="0">
+                <button type="button" class="step-trigger" aria-expanded="false">
+                  <span class="step-trigger__left">
+                    <span class="step-num">01</span>
+                    <span class="step-title">Sube tus facturas</span>
+                  </span>
+                  <img src="assets/icon-plus-muted.svg" alt="" width="18" height="18" class="step-plus" />
+                </button>
+                <div class="step-panel">
+                  <p class="step-desc">
+                    Arrastra tu Excel, o tu hoja de Google Sheets descargada como Excel, con cliente, monto, vencimiento y teléfono. En segundos queda cargada toda la cobranza del mes.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-item is-open" data-step="1">
+                <button type="button" class="step-trigger" aria-expanded="true">
+                  <span class="step-trigger__left">
+                    <span class="step-num">02</span>
+                    <span class="step-title">Pagadía recuerda por WhatsApp</span>
+                  </span>
+                  <img src="assets/icon-plus-muted.svg" alt="" width="18" height="18" class="step-plus" />
+                </button>
+                <div class="step-panel">
+                  <p class="step-desc">
+                    3 días antes, el día que vence y a los 3, 7 y 15 días. Siempre a tu nombre y con tono amable.
+                  </p>
+                  <div class="timing-chips" role="group" aria-label="Días de recordatorio">
+                    <button type="button" class="timing-chip" data-day="-3">−3</button>
+                    <button type="button" class="timing-chip is-active" data-day="0">0</button>
+                    <button type="button" class="timing-chip" data-day="+3">+3</button>
+                    <button type="button" class="timing-chip" data-day="+7">+7</button>
+                    <button type="button" class="timing-chip" data-day="+15">+15</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-item" data-step="2">
+                <button type="button" class="step-trigger" aria-expanded="false">
+                  <span class="step-trigger__left">
+                    <span class="step-num">03</span>
+                    <span class="step-title">La IA entiende la respuesta</span>
+                  </span>
+                  <img src="assets/icon-plus-muted.svg" alt="" width="18" height="18" class="step-plus" />
+                </button>
+                <div class="step-panel">
+                  <p class="step-desc">
+                    Detecta promesas de pago, comprobantes o pedidos de reenvío de factura, responde al instante y actualiza la fecha sin que muevas un dedo.
+                  </p>
+                </div>
+              </div>
+
+              <div class="step-item" data-step="3">
+                <button type="button" class="step-trigger" aria-expanded="false">
+                  <span class="step-trigger__left">
+                    <span class="step-num">04</span>
+                    <span class="step-title">Ves quién pagó</span>
+                  </span>
+                  <img src="assets/icon-plus-muted.svg" alt="" width="18" height="18" class="step-plus" />
+                </button>
+                <div class="step-panel">
+                  <p class="step-desc">
+                    Tu panel muestra cobrado, prometido y vencido en tiempo real. Solo te avisamos cuando un cliente no cumple o necesita atención tuya.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Textured WhatsApp Conversation Visual (18:902) -->
+            <div class="wa-showcase">
+              <div class="wa-showcase__gradient" aria-hidden="true"></div>
+              <div class="wa-showcase__grain" aria-hidden="true"></div>
+              <img src="assets/textura-ondas.svg" alt="" width="600" height="540" class="wa-showcase__waves" aria-hidden="true" />
+
+              <!-- WhatsApp Phone Card (34:26) -->
+              <div class="wa-phone">
+                <div class="wa-header">
+                  <img src="assets/wa-back.svg" alt="" width="22" height="22" class="wa-header__back" />
+                  <div class="wa-avatar">AI</div>
+                  <div class="wa-contact">
+                    <div class="wa-contact__name-row">
+                      <span class="wa-contact__name">Aseo Integral SpA</span>
+                      <img src="assets/wa-verified.svg" alt="Verificada" width="15" height="15" />
+                    </div>
+                    <span class="wa-contact__sub">Cuenta de empresa</span>
+                  </div>
+                  <div class="wa-header__icons">
+                    <img src="assets/wa-video.svg" alt="" width="22" height="22" />
+                    <img src="assets/wa-call.svg" alt="" width="20" height="20" />
+                  </div>
+                </div>
+
+                <div class="wa-chat">
+                  <div class="wa-day-wrap">
+                    <span class="wa-day-pill" id="wa-day-pill">Hoy</span>
+                  </div>
+
+                  <div class="wa-template">
+                    <div class="wa-bubble wa-bubble--in">
+                      <p class="wa-bubble__text" id="wa-reminder-text">
+                        Hola Marcela, te recordamos que la factura N° 1043 por $1.250.000 vence hoy, viernes 11.
+                      </p>
+                      <div class="wa-bubble__meta">
+                        <span id="wa-reminder-time">10:02</span>
+                      </div>
+                    </div>
+                    <div class="wa-quick-btn">
+                      <img src="assets/wa-reply.svg" alt="" width="16" height="16" />
+                      <span>Ya pagué</span>
+                    </div>
+                    <div class="wa-quick-btn">
+                      <img src="assets/wa-reply.svg" alt="" width="16" height="16" />
+                      <span>Necesito la factura</span>
+                    </div>
+                  </div>
+
+                  <div class="wa-out-wrap">
+                    <div class="wa-bubble wa-bubble--out">
+                      <span class="wa-bubble__text" id="wa-client-reply">La pagamos el lunes 14 sin falta</span>
+                      <span class="wa-bubble__meta wa-bubble__meta--inline">
+                        <span id="wa-client-time">10:07</span>
+                        <img src="assets/wa-read.svg" alt="Leído" width="17" height="11" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="wa-ai-gap" aria-hidden="true"></div>
+
+                  <div class="wa-bubble wa-bubble--confirm">
+                    <p class="wa-bubble__text" id="wa-confirm-text">
+                      Perfecto, Marcela. Dejamos anotado el pago para el lunes 14. ¡Gracias!
+                    </p>
+                    <div class="wa-bubble__meta">
+                      <span id="wa-confirm-time">10:07</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="wa-composer">
+                  <div class="wa-composer__field">
+                    <img src="assets/wa-emoji.svg" alt="" width="22" height="22" />
+                    <span class="wa-composer__placeholder">Mensaje</span>
+                    <img src="assets/wa-attach.svg" alt="" width="20" height="20" />
+                    <img src="assets/wa-camera.svg" alt="" width="22" height="22" />
+                  </div>
+                  <div class="wa-composer__mic">
+                    <img src="assets/wa-mic.svg" alt="" width="20" height="20" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating AI Detection Pill (18:927) -->
+              <div class="wa-ai-pill">
+                <svg class="wa-ai-pill__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2" fill="currentColor"/><path d="M2 14h2"/><path d="M20 14h2"/><path class="wa-ai-pill__eyes" d="M15 13v2"/><path class="wa-ai-pill__eyes" d="M9 13v2"/></svg>
+                <span class="wa-ai-pill__text" id="wa-ai-pill-text">promesa de pago · lun 14</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem / Stats Section (18:1102) -->
+      <section class="section section--problem">
+        <div class="container">
+          <div class="problem-panel">
+            <div class="problem-panel__gradient" aria-hidden="true"></div>
+            <div class="problem-panel__grain" aria-hidden="true"></div>
+            <img src="assets/rayado-problema.svg" alt="" width="1200" height="646" class="problem-panel__rayado" aria-hidden="true" />
+
+            <h2 class="problem-panel__title">
+              <span>Cobrar no debería ser</span>
+              <span>tu segundo trabajo.</span>
+            </h2>
+
+            <div class="problem-cards">
+              <!-- KPI 1 -->
+              <article class="stat-card">
+                <div class="stat-card__head">
+                  <span class="stat-card__icon">
+                    <img src="assets/prob-icon-file.svg" alt="" width="16" height="16" />
+                  </span>
+                  <span class="stat-card__label">Cobranza manual</span>
+                  <span class="stat-pill stat-pill--red">
+                    <img src="assets/prob-arrow-up-red.svg" alt="" width="10" height="10" />
+                    <span>Sube</span>
+                  </span>
+                </div>
+                <div class="stat-card__figure stat-card__figure--green">74%</div>
+                <p class="stat-card__desc">
+                  de las pymes cobra a mano: planillas, llamadas y WhatsApp uno por uno.
+                </p>
+                <div class="trend-box" aria-hidden="true">
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--1" />
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--2" />
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--3" />
+                  <img src="assets/prob-chart1-fill.svg" alt="" width="298" height="56" class="trend-fill trend-fill--1" />
+                  <img src="assets/prob-chart1-line.svg" alt="" width="300" height="40" class="trend-line trend-line--1" />
+                  <img src="assets/prob-chart1-head.svg" alt="" width="12" height="12" class="trend-head trend-head--1" />
+                </div>
+              </article>
+
+              <!-- KPI 2 -->
+              <article class="stat-card">
+                <div class="stat-card__head">
+                  <span class="stat-card__icon">
+                    <img src="assets/prob-icon-calendar.svg" alt="" width="16" height="16" />
+                  </span>
+                  <span class="stat-card__label">Recuperación</span>
+                  <span class="stat-pill stat-pill--red">
+                    <img src="assets/prob-arrow-down-red.svg" alt="" width="10" height="10" />
+                    <span>−40 pts</span>
+                  </span>
+                </div>
+                <div class="stat-card__figure">36,5%</div>
+                <p class="stat-card__desc">
+                  es lo que se recupera de facturas con más de 90 días de atraso.
+                </p>
+                <div class="trend-box" aria-hidden="true">
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--1" />
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--2" />
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--3" />
+                  <img src="assets/prob-chart2-fill.svg" alt="" width="298" height="60" class="trend-fill trend-fill--2" />
+                  <img src="assets/prob-chart2-line.svg" alt="" width="300" height="50" class="trend-line trend-line--2" />
+                  <img src="assets/prob-chart2-head.svg" alt="" width="12" height="12" class="trend-head trend-head--2" />
+                </div>
+                <div class="stat-card__footnote">
+                  <span>60–90 días · 76,7%</span>
+                  <span>+90 días · 36,5%</span>
+                </div>
+              </article>
+
+              <!-- KPI 3 -->
+              <article class="stat-card">
+                <div class="stat-card__head">
+                  <span class="stat-card__icon">
+                    <img src="assets/prob-icon-alert.svg" alt="" width="16" height="16" />
+                  </span>
+                  <span class="stat-card__label">Plazos</span>
+                  <span class="stat-pill stat-pill--amber">
+                    <img src="assets/prob-arrow-up-amber.svg" alt="" width="10" height="10" />
+                    <span>Atrasos</span>
+                  </span>
+                </div>
+                <div class="stat-card__figure">8 de 10</div>
+                <p class="stat-card__desc">
+                  pymes dicen que no se cumple el pago a 30 días.
+                </p>
+                <div class="trend-box" aria-hidden="true">
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--1" />
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--2" />
+                  <img src="assets/prob-grid-line.svg" alt="" width="304" height="1" class="trend-grid trend-grid--3" />
+                  <img src="assets/prob-chart3-fill.svg" alt="" width="298" height="52" class="trend-fill trend-fill--3" />
+                  <img src="assets/prob-chart3-line.svg" alt="" width="300" height="34" class="trend-line trend-line--3" />
+                  <img src="assets/prob-chart3-head.svg" alt="" width="12" height="12" class="trend-head trend-head--3" />
+                </div>
+              </article>
+            </div>
+
+            <p class="problem-panel__source">
+              Fuentes: estudios de cobranza pyme en Chile, 2025 (detalle en el plan de Pagadía).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section (18:1119) -->
+      <section class="section section--pricing" id="precios">
+        <div class="container pricing__inner">
+          <div class="pricing__copy">
+            <h2 class="section-heading">
+              <span>Precio fijo.</span>
+              <span>Sin porcentajes.</span>
+            </h2>
+            <p class="pricing__lead">
+              Pagas lo mismo recuperes $100 mil o $10 millones. Sin comisión por factura recuperada.
+            </p>
+          </div>
+
+          <div class="pricing__cards">
+            <!-- Piloto Card -->
+            <article class="price-card price-card--light">
+              <div class="price-card__tier">Piloto</div>
+              <div class="price-card__amount-row">
+                <span class="price-card__amount">Gratis</span>
+                <span class="price-card__period">2 semanas</span>
+              </div>
+              <ul class="price-card__list">
+                <li>
+                  <img src="assets/price-check-green.svg" alt="" width="16" height="16" />
+                  <span>Con tus facturas reales</span>
+                </li>
+                <li>
+                  <img src="assets/price-check-green.svg" alt="" width="16" height="16" />
+                  <span>Configuración acompañada</span>
+                </li>
+                <li>
+                  <img src="assets/price-check-green.svg" alt="" width="16" height="16" />
+                  <span>Sin tarjeta de crédito</span>
+                </li>
+              </ul>
+              <button type="button" class="btn btn--primary btn--full" data-open-pilot data-plan="Piloto gratis (2 semanas)">
+                <span>Pedir piloto gratis</span>
+                <img src="assets/icon-arrow-white.svg" alt="" width="14" height="14" />
+              </button>
+            </article>
+
+            <!-- Plan Pyme Card -->
+            <article class="price-card price-card--dark">
+              <div class="price-card__tier">Plan Pyme</div>
+              <div class="price-card__amount-row">
+                <span class="price-card__amount">1,5 UF</span>
+                <span class="price-card__period">/ mes + IVA</span>
+              </div>
+              <ul class="price-card__list">
+                <li>
+                  <img src="assets/price-check-mint.svg" alt="" width="16" height="16" />
+                  <span>Hasta 150 facturas al mes</span>
+                </li>
+                <li>
+                  <img src="assets/price-check-mint.svg" alt="" width="16" height="16" />
+                  <span>Recordatorios por WhatsApp a tu nombre</span>
+                </li>
+                <li>
+                  <img src="assets/price-check-mint.svg" alt="" width="16" height="16" />
+                  <span>Panel y resumen semanal</span>
+                </li>
+                <li>
+                  <img src="assets/price-check-mint.svg" alt="" width="16" height="16" />
+                  <span>Soporte por WhatsApp</span>
+                </li>
+              </ul>
+              <button type="button" class="btn btn--secondary btn--full" data-open-pilot data-plan="Plan Pyme (1,5 UF/mes)">
+                <span>Empezar con el piloto</span>
+                <img src="assets/icon-arrow-dark.svg" alt="" width="14" height="14" />
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section (18:1169) -->
+      <section class="section section--faq" id="preguntas">
+        <div class="container faq__inner">
+          <div class="faq__copy">
+            <h2 class="section-heading">Lo que nos preguntan</h2>
+            <a href="#contacto-whatsapp" class="faq__whatsapp-link" data-open-whatsapp>
+              <img src="assets/faq-whatsapp.svg" alt="" width="18" height="18" />
+              <span>¿Otra duda? Escríbenos por WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span class="faq-trigger__q">¿Pagadía es una empresa de cobranza?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">
+                  <img src="assets/faq-plus-open.svg" alt="" width="18" height="18" class="faq-icon-open" />
+                  <img src="assets/faq-plus-closed.svg" alt="" width="18" height="18" class="faq-icon-closed" />
+                </span>
+              </button>
+              <div class="faq-answer">
+                <p>No. Envía recordatorios a tu nombre sobre tus propias facturas. Tú mantienes la relación con tus clientes.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-trigger__q">¿Necesito WhatsApp Business?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">
+                  <img src="assets/faq-plus-open.svg" alt="" width="18" height="18" class="faq-icon-open" />
+                  <img src="assets/faq-plus-closed.svg" alt="" width="18" height="18" class="faq-icon-closed" />
+                </span>
+              </button>
+              <div class="faq-answer">
+                <p>Sí, conectamos el número de tu empresa por la API oficial de WhatsApp Business. Si todavía usas un número normal, te acompañamos paso a paso para activarlo en menos de 15 minutos.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-trigger__q">¿Qué pasa si mi cliente reclama?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">
+                  <img src="assets/faq-plus-open.svg" alt="" width="18" height="18" class="faq-icon-open" />
+                  <img src="assets/faq-plus-closed.svg" alt="" width="18" height="18" class="faq-icon-closed" />
+                </span>
+              </button>
+              <div class="faq-answer">
+                <p>La IA detecta reclamos, dudas sobre el servicio o solicitudes de nota de crédito, pausa los recordatorios automáticos de esa factura de inmediato y te avisa para que respondas tú.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span class="faq-trigger__q">¿Cuánto demora partir?</span>
+                <span class="faq-trigger__icon" aria-hidden="true">
+                  <img src="assets/faq-plus-open.svg" alt="" width="18" height="18" class="faq-icon-open" />
+                  <img src="assets/faq-plus-closed.svg" alt="" width="18" height="18" class="faq-icon-closed" />
+                </span>
+              </button>
+              <div class="faq-answer">
+                <p>Un día. En una llamada de 20 minutos subimos tu planilla de Excel (o la de Google Sheets, descargada como Excel), conectamos tu WhatsApp oficial y dejamos los primeros recordatorios programados contigo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA Section (18:1197) -->
+      <section class="section section--cta">
+        <div class="container">
+          <div class="cta-panel">
+            <div class="cta-panel__gradient" aria-hidden="true"></div>
+            <div class="cta-panel__grain" aria-hidden="true"></div>
+            <img src="assets/rayado-cta.svg" alt="" width="1200" height="420" class="cta-panel__rayado" aria-hidden="true" />
+
+            <div class="cta-panel__content">
+              <h2 class="cta-panel__title">
+                <span>Deja de perseguir pagos.</span>
+                <span>Empieza a recibirlos.</span>
+              </h2>
+              <div class="cta-panel__actions">
+                <button type="button" class="btn btn--secondary" data-open-pilot>
+                  <span>Pedir piloto gratis</span>
+                  <img src="assets/icon-arrow-dark.svg" alt="" width="14" height="14" />
+                </button>
+                <a href="#contacto-whatsapp" class="btn btn--glass" data-open-whatsapp>
+                  <span>Hablar por WhatsApp</span>
+                  <img src="assets/icon-arrow-white.svg" alt="" width="14" height="14" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (18:1207) -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p class="site-footer__legal">
+          Pagadía · Recordatorios de pago para pymes · Santiago, Chile
+        </p>
+        <div class="site-footer__links">
+          <a href="#terminos" data-open-info="terminos">Términos</a>
+          <a href="#privacidad" data-open-info="privacidad">Privacidad</a>
+          <a href="#contacto-whatsapp" data-open-whatsapp>Contacto</a>
+          <span>© 2026 Pagadía</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Pilot Request Modal -->
+  <div class="modal-backdrop" id="pilot-modal" role="dialog" aria-modal="true" aria-labelledby="pilot-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-card__head">
+        <div>
+          <span class="modal-badge">Piloto diciembre · 10 cupos</span>
+          <h3 class="modal-title" id="pilot-modal-title">Pide tu piloto gratis de 2 semanas</h3>
+          <p class="modal-sub" id="pilot-modal-plan">Con tus facturas reales y configuración acompañada. Sin tarjeta.</p>
+        </div>
+        <button type="button" class="modal-close" id="pilot-modal-close" aria-label="Cerrar">
+          <img src="assets/faq-plus-open.svg" alt="" width="18" height="18" />
+        </button>
+      </div>
+
+      <form class="pilot-form" id="pilot-form">
+        <label class="field">
+          <span>Tu nombre</span>
+          <input type="text" name="nombre" placeholder="Ej. Ana Morales" required autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>Nombre de tu empresa</span>
+          <input type="text" name="empresa" placeholder="Ej. Aseo Integral SpA" required autocomplete="organization" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>WhatsApp de contacto</span>
+            <input type="tel" name="whatsapp" placeholder="+56 9 1234 5678" required autocomplete="tel" />
+          </label>
+          <label class="field">
+            <span>Facturas al mes</span>
+            <select name="volumen">
+              <option value="Menos de 30">Menos de 30</option>
+              <option value="30 a 100" selected>30 a 100</option>
+              <option value="100 a 150">100 a 150</option>
+              <option value="Más de 150">Más de 150</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="pilot-form__actions">
+          <button type="submit" class="btn btn--primary btn--full">
+            <span>Solicitar cupo de piloto</span>
+            <img src="assets/icon-arrow-white.svg" alt="" width="14" height="14" />
+          </button>
+        </div>
+      </form>
+
+      <div class="pilot-success" id="pilot-success" hidden>
+        <div class="pilot-success__icon">
+          <img src="assets/toast-icon-check.svg" alt="" width="16" height="16" />
+        </div>
+        <h4 class="pilot-success__title">Solicitud registrada</h4>
+        <p class="pilot-success__desc" id="pilot-success-msg">
+          Te escribiremos por WhatsApp hoy mismo para agendar la configuración de 20 minutos.
+        </p>
+        <button type="button" class="btn btn--primary" id="pilot-success-done">
+          <span>Volver a la página</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261209n"></script>
+</body>
+</html>
