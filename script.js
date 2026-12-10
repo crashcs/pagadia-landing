@@ -322,7 +322,7 @@
      ========================================================================= */
 
   // Cloudflare Turnstile site key. Empty = off: no script, no widget, no token sent.
-  const TURNSTILE_SITE_KEY = '';
+  const TURNSTILE_SITE_KEY = '0x4AAAAAAGoz9-04Re09DqVN';
   const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
   /** Renders a managed Turnstile widget before `anchor` and reports tokens; no-op while the key is empty. */
