@@ -1351,6 +1351,16 @@ main,
 
 .mk-meter--red i { background-color: var(--dash-red); }
 .mk-meter--green i { background-color: var(--accent-mint); }
+/* Fill widths live here, not in style="" attributes, so the CSP needs no style-src-attr. */
+.mk-meter__fill--15 { width: 15%; }
+.mk-meter__fill--38 { width: 38%; }
+
+/* Turnstile widget slot in the pilot form (only created when a site key is set) */
+.pilot-turnstile {
+  display: flex;
+  justify-content: center;
+  min-height: 65px;
+}
 
 /* Chart + Para hoy */
 .mk-split {

@@ -320,6 +320,45 @@
   /* =========================================================================
      6. Pilot Request Modal & WhatsApp Contact Links
      ========================================================================= */
+
+  // Cloudflare Turnstile site key. Empty = off: no script, no widget, no token sent.
+  const TURNSTILE_SITE_KEY = '';
+  const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+  /** Renders a managed Turnstile widget before `anchor` and reports tokens; no-op while the key is empty. */
+  function initTurnstile(anchor, onToken) {
+    if (!TURNSTILE_SITE_KEY || !anchor) return { reset() {} };
+    const box = document.createElement('div');
+    box.className = 'pilot-turnstile';
+    anchor.parentNode.insertBefore(box, anchor);
+    let widgetId = null;
+    const render = () => {
+      if (!window.turnstile || widgetId !== null) return;
+      widgetId = window.turnstile.render(box, {
+        sitekey: TURNSTILE_SITE_KEY,
+        callback: (t) => onToken(t),
+        'expired-callback': () => onToken(''),
+        'error-callback': () => onToken(''),
+      });
+    };
+    if (window.turnstile) {
+      render();
+    } else {
+      const script = document.createElement('script');
+      script.src = TURNSTILE_SRC;
+      script.async = true;
+      script.addEventListener('load', render);
+      document.head.appendChild(script);
+    }
+    return {
+      // Tokens are single-use: get a fresh one after every submit that reached the server.
+      reset() {
+        onToken('');
+        if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+      },
+    };
+  }
+
   function initModal() {
     const modal = document.getElementById('pilot-modal');
     const closeBtn = document.getElementById('pilot-modal-close');
@@ -332,6 +371,10 @@
     if (!modal || !form) return;
 
     let selectedPlan = '';
+    let turnstileToken = '';
+    const turnstile = initTurnstile(form.querySelector('button[type="submit"]'), (t) => {
+      turnstileToken = t;
+    });
 
     function openModal(planLabel) {
       selectedPlan = planLabel || '';
@@ -397,15 +440,32 @@
 
       // Only confirm when the request was really stored: a lost lead must never look like a success.
       let saved = false;
+      let failure = 'No pudimos registrar tu solicitud. Revisa tu conexión e intenta de nuevo en unos minutos.';
       try {
+        const payload = { nombre, empresa, whatsapp, volumen, plan: selectedPlan };
+        if (turnstileToken) payload.turnstileToken = turnstileToken;
         const res = await fetch(`${apiBase}/api/pilot-leads`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nombre, empresa, whatsapp, volumen, plan: selectedPlan }),
+          body: JSON.stringify(payload),
         });
         saved = res.ok;
+        if (!saved) {
+          const data = await res.json().catch(() => ({}));
+          if (data && data.code === 'turnstile_failed') {
+            failure = 'No pudimos verificar que eres una persona. Recarga la página e intenta de nuevo.';
+          } else if (res.status === 429) {
+            failure =
+              data && typeof data.error === 'string' && data.error
+                ? data.error
+                : 'Recibimos demasiadas solicitudes seguidas. Espera unos segundos e intenta de nuevo.';
+          }
+        }
+        turnstile.reset();
       } catch {
+        // Network failure, or a burst blocked at the edge (answered without CORS headers).
         saved = false;
+        failure = 'No pudimos conectar. Espera unos segundos e intenta de nuevo.';
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -417,7 +477,7 @@
           errorBox.setAttribute('role', 'alert');
           form.appendChild(errorBox);
         }
-        errorBox.textContent = 'No pudimos registrar tu solicitud. Revisa tu conexión e intenta de nuevo en unos minutos.';
+        errorBox.textContent = failure;
         errorBox.hidden = false;
         return;
       }
