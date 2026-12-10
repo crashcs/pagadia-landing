@@ -382,8 +382,8 @@
       if (successBox) successBox.hidden = true;
       if (planSub) {
         planSub.textContent = planLabel
-          ? `Seleccionaste: ${planLabel}. Configuración acompañada y sin tarjeta.`
-          : 'Con tus facturas reales y configuración acompañada. Sin tarjeta.';
+          ? `${planLabel}. Sin tarjeta.`
+          : '2 semanas, sin tarjeta.';
       }
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -500,4 +500,71 @@
     initFaq();
     initModal();
   });
+  /* =========================================================================
+     Scroll reveals: content slides in from the sides or rises as it enters view
+     ========================================================================= */
+  function initReveals() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    // [selector, direction, stagger between siblings in ms]
+    const groups = [
+      ['.showcase-panel', 'rise', 0],
+      ['.tools-cell--intro', 'left', 0],
+      ['.tools-cell:not(.tools-cell--intro)', 'up', 70],
+      ['.how__header', 'up', 0],
+      ['.steps-accordion', 'left', 0],
+      ['.wa-showcase', 'right', 0],
+      ['.problem-panel', 'rise', 0],
+      ['.pricing__copy', 'left', 0],
+      ['.price-card', 'right', 120],
+      ['.faq__copy', 'left', 0],
+      ['.faq-item', 'right', 80],
+      ['.cta-panel', 'rise', 0],
+    ];
+
+    const done = (el) => {
+      // Drop the classes once shown so each element gets its own transitions back.
+      el.classList.remove('reveal', 'reveal--up', 'reveal--left', 'reveal--right', 'reveal--rise', 'is-in');
+      el.style.transitionDelay = '';
+    };
+
+    const show = (el) => {
+      el.classList.add('is-in');
+      const wait = (parseFloat(el.style.transitionDelay) || 0) * 1000 + 900;
+      window.setTimeout(() => done(el), wait);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          observer.unobserve(el);
+          show(el);
+        });
+      },
+      // The tall top margin counts everything above the fold line as seen, so a fast scroll or a jump
+      // to an anchor never leaves content hidden behind you.
+      { threshold: 0, rootMargin: '100000px 0px -12% 0px' }
+    );
+
+    groups.forEach(([selector, direction, stagger]) => {
+      document.querySelectorAll(selector).forEach((el, i) => {
+        // What is already on screen at load comes in right after the hero intro.
+        const onScreen = el.getBoundingClientRect().top < window.innerHeight;
+        const delay = (onScreen ? 500 : 0) + i * stagger;
+        el.classList.add('reveal', `reveal--${direction}`);
+        if (delay) el.style.transitionDelay = `${delay / 1000}s`;
+        if (onScreen) {
+          // Two frames so the hidden state is painted before the transition starts.
+          requestAnimationFrame(() => requestAnimationFrame(() => show(el)));
+        } else {
+          observer.observe(el);
+        }
+      });
+    });
+  }
+
+  initReveals();
 })();

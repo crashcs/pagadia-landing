@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pagadía — Cobra tus facturas sin perseguir a nadie</title>
-  <meta name="description" content="Pagadía avisa a tus clientes por WhatsApp con el número de tu empresa. Tú solo ves quién pagó. Piloto gratis por 2 semanas para pymes en Chile." />
+  <title>Pagadía: cobra tus facturas sin perseguir a nadie</title>
+  <meta name="description" content="Pagadía avisa a tus clientes por WhatsApp con el número de tu empresa. Cobrar nunca fue tan fácil. Piloto gratis por 2 semanas para pymes en Chile." />
   <meta name="theme-color" content="#0f271a" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CL" />
   <meta property="og:site_name" content="Pagadía" />
-  <meta property="og:title" content="Pagadía — Cobra tus facturas sin perseguir a nadie" />
-  <meta property="og:description" content="Pagadía avisa a tus clientes por WhatsApp con el número de tu empresa. Tú solo ves quién pagó. Piloto gratis por 2 semanas para pymes en Chile." />
+  <meta property="og:title" content="Pagadía: cobra tus facturas sin perseguir a nadie" />
+  <meta property="og:description" content="Pagadía avisa a tus clientes por WhatsApp con el número de tu empresa. Cobrar nunca fue tan fácil. Piloto gratis por 2 semanas para pymes en Chile." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261210d" />
+  <link rel="stylesheet" href="styles.css?v=20261210j" />
+  <script src="account.js?v=20261210j"></script>
 </head>
 <body>
   <a href="#inicio" class="skip-link">Saltar al contenido</a>
@@ -32,7 +33,7 @@
   <!-- Primary Top Navigation (18:192) -->
   <header class="site-header" id="site-header">
     <div class="site-header__inner">
-      <a href="#" class="brand-logo" aria-label="Pagadía — inicio">
+      <a href="#" class="brand-logo" aria-label="Pagadía, inicio">
         <img src="logo.svg" alt="pagadía" width="92" height="33" />
       </a>
 
@@ -78,7 +79,7 @@
   <!-- Floating Scrolled Navigation Pill (50:805) -->
   <div class="floating-nav-wrap" id="floating-nav" aria-hidden="true" inert>
     <nav class="floating-nav" aria-label="Navegación rápida">
-      <a href="#" class="brand-logo" aria-label="Pagadía — volver arriba">
+      <a href="#" class="brand-logo" aria-label="Pagadía, volver arriba">
         <img src="logo.svg" alt="pagadía" width="92" height="33" />
       </a>
 
@@ -138,7 +139,7 @@
             <span class="hero__title-dark">sin perseguir <span class="hero__title-tight">a nadie</span>.</span>
           </h1>
           <p class="hero__subtitle">
-            Pagadía avisa a tus clientes por WhatsApp. Tú solo ves quién pagó.
+            Pagadía avisa a tus clientes por WhatsApp. Cobrar nunca fue tan fácil.
           </p>
           <div class="hero__actions">
             <button type="button" class="btn btn--primary hero__cta" data-open-pilot>
@@ -147,11 +148,6 @@
             </button>
             <a href="#como-funciona" class="hero__link">Ver cómo funciona</a>
           </div>
-          <ul class="hero__notes" aria-label="Condiciones del piloto">
-            <li>2 semanas gratis</li>
-            <li>Sin tarjeta de crédito</li>
-            <li>Partes en un día</li>
-          </ul>
         </div>
       </section>
 
@@ -298,7 +294,7 @@
                       <div class="mk-chart__head">
                         <div class="mk-chart__titles">
                           <span class="mk-card__title">Flujo de cobranza</span>
-                          <span class="mk-card__sub">1 dic – 30 dic · 30 días</span>
+                          <span class="mk-card__sub">1 al 30 dic · 30 días</span>
                         </div>
                         <div class="mk-chart__controls" aria-hidden="true">
                           <div class="mk-seg"><span class="is-on">Cobrado</span><span>Acumulado</span><span>Vencimientos</span></div>
@@ -847,6 +843,7 @@
           <a href="#terminos" data-open-info="terminos">Términos</a>
           <a href="#privacidad" data-open-info="privacidad">Privacidad</a>
           <a href="#contacto-whatsapp" data-open-whatsapp>Contacto</a>
+          <a href="https://app.pagadia.cl/">Iniciar sesión</a>
           <span>© 2026 Pagadía</span>
         </div>
       </div>
@@ -858,9 +855,8 @@
     <div class="modal-card">
       <div class="modal-card__head">
         <div>
-          <span class="modal-badge">Piloto gratis · 2 semanas</span>
-          <h3 class="modal-title" id="pilot-modal-title">Pide tu piloto gratis de 2 semanas</h3>
-          <p class="modal-sub" id="pilot-modal-plan">Con tus facturas reales y configuración acompañada. Sin tarjeta.</p>
+          <h3 class="modal-title" id="pilot-modal-title">Pide tu piloto gratis</h3>
+          <p class="modal-sub" id="pilot-modal-plan">2 semanas, sin tarjeta.</p>
         </div>
         <button type="button" class="modal-close" id="pilot-modal-close" aria-label="Cerrar">
           <img src="assets/faq-plus-open.svg" alt="" width="18" height="18" />
@@ -915,6 +911,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261210d"></script>
+  <script src="script.js?v=20261210j"></script>
 </body>
 </html>

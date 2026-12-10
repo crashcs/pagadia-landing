@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Pagadía — Landing Page Styles
-   Faithful to Figma: Pagadía — Landing (opciones)
+   Pagadía - Landing Page Styles
+   Faithful to Figma: Pagadía - Landing (opciones)
    ========================================================================== */
 
 :root {
@@ -55,6 +55,7 @@
   --rail-gutter: 40px;
   --rail-w: calc(var(--container-w) + var(--rail-gutter) * 2);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --accent-mint-hover: #6eedaa;
 }
 
 *,
@@ -64,6 +65,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -76,7 +78,7 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, p, ul, ol {
@@ -426,7 +428,7 @@ main,
    ========================================================================== */
 .section--hero {
   border-bottom: 1px solid var(--border-stone);
-  padding: 96px 0 56px;
+  padding: 72px 0 48px;
 }
 
 .hero__inner {
@@ -493,33 +495,6 @@ main,
 
 .hero__link:hover {
   text-decoration-color: var(--accent-green);
-}
-
-.hero__notes {
-  list-style: none;
-  margin: -8px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 18px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.hero__notes li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-}
-
-.hero__notes li::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background-color: var(--accent-green);
 }
 
 /* ==========================================================================
@@ -3240,7 +3215,7 @@ main,
   }
 
   .section--hero {
-    padding: 64px 0 40px;
+    padding: 48px 0 32px;
   }
 
   .section--how,
@@ -3425,10 +3400,159 @@ main,
   outline-offset: 2px;
 }
 
-@media (max-width: 400px) {
+@media (max-width: 440px) {
+  .site-header__inner {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .floating-nav {
+    padding-left: 16px;
+  }
+
+  .site-header .brand-logo img,
+  .floating-nav .brand-logo img {
+    width: auto;
+    height: 28px;
+  }
+
   .nav-login {
-    padding: 8px 8px;
+    padding: 8px 6px;
     margin-right: 2px;
     font-size: 13px;
   }
+
+  .site-header .btn--mint,
+  .floating-nav .btn--mint {
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 13px;
+  }
+
+  .site-header .btn--mint img,
+  .floating-nav .btn--mint img {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .floating-nav {
+    padding-left: 12px;
+  }
+
+  .floating-nav .floating-nav__spacer {
+    min-width: 0;
+    width: 0;
+    flex: 1 1 0;
+  }
+
+  .floating-nav .brand-logo img {
+    height: 24px;
+  }
+
+  .floating-nav .nav-login {
+    padding: 8px 4px;
+  }
+}
+
+/* ==========================================================================
+   Entrance and scroll motion (transform + opacity only)
+   ========================================================================== */
+@keyframes introRise {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes introDrop {
+  from { opacity: 0; transform: translate3d(0, -14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+.announcement-bar,
+.site-header {
+  animation: introDrop 0.6s var(--ease-out) backwards;
+}
+
+.site-header {
+  animation-delay: 0.06s;
+}
+
+.hero__title-muted,
+.hero__title-dark,
+.hero__subtitle,
+.hero__actions {
+  animation: introRise 0.8s var(--ease-out) backwards;
+}
+
+.hero__title-muted { animation-delay: 0.12s; }
+.hero__title-dark { animation-delay: 0.22s; }
+.hero__subtitle { animation-delay: 0.34s; }
+.hero__actions { animation-delay: 0.44s; }
+
+/* Scroll reveals: script.js adds these classes, so without JS everything stays visible. */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal--up { transform: translate3d(0, 34px, 0); }
+.reveal--left { transform: translate3d(-44px, 0, 0); }
+.reveal--right { transform: translate3d(44px, 0, 0); }
+.reveal--rise { transform: translate3d(0, 48px, 0) scale(0.97); }
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .reveal--left { transform: translate3d(-22px, 0, 0); }
+  .reveal--right { transform: translate3d(22px, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar,
+  .site-header,
+  .hero__title-muted,
+  .hero__title-dark,
+  .hero__subtitle,
+  .hero__actions {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* One action in the nav: "Pedir piloto" for new visitors, "Iniciar sesión" for a browser
+   that has signed in before (account.js sets .has-account). New visitors sign in from the footer. */
+.site-header .nav-login,
+.floating-nav .nav-login {
+  display: none;
+}
+
+.has-account .site-header .btn--mint,
+.has-account .floating-nav .btn--mint {
+  display: none;
+}
+
+.has-account .site-header .nav-login,
+.has-account .floating-nav .nav-login {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-right: 0;
+  padding: 0 18px;
+  background-color: var(--accent-mint);
+  color: var(--text-primary);
+}
+
+.has-account .site-header .nav-login:hover,
+.has-account .floating-nav .nav-login:hover {
+  background-color: var(--accent-mint-hover);
+  color: var(--text-primary);
 }
