@@ -2459,8 +2459,8 @@ main,
 .stat-card {
   background-color: #ffffff;
   border-radius: 16px;
-  height: 328px;
-  padding: 22px 24px;
+  height: auto;
+  padding: 22px 24px 26px;
   display: flex;
   flex-direction: column;
   gap: 14px;

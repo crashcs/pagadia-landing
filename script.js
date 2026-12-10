@@ -136,7 +136,7 @@
     const VIEWS = {
       inicio: ['Centro de mando', 'Buenos días, Ana', 'Tienes 3 promesas de pago por cumplir por $2.140.000.'],
       facturas: ['Facturas', 'Facturas emitidas', '42 facturas activas · 3 vencidas · 5 con promesa'],
-      conversaciones: ['Conversaciones', 'Conversaciones WhatsApp', '8 conversaciones abiertas · 87% tasa de respuesta'],
+      conversaciones: ['Conversaciones', 'Conversaciones WhatsApp', '8 conversaciones abiertas'],
       clientes: ['Clientes', 'Directorio de clientes', '31 empresas activas · 94% al día'],
       alertas: ['Alertas', 'Alertas que requieren revisión', '3 facturas con más de 15 días de atraso']
     };
