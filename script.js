@@ -336,6 +336,8 @@
       if (!window.turnstile || widgetId !== null) return;
       widgetId = window.turnstile.render(box, {
         sitekey: TURNSTILE_SITE_KEY,
+        // Hidden unless Cloudflare needs the visitor to do something.
+        appearance: 'interaction-only',
         callback: (t) => onToken(t),
         'expired-callback': () => onToken(''),
         'error-callback': () => onToken(''),
@@ -443,6 +445,10 @@
       let failure = 'No pudimos registrar tu solicitud. Revisa tu conexión e intenta de nuevo en unos minutos.';
       try {
         const payload = { nombre, empresa, whatsapp, volumen, plan: selectedPlan };
+        // The widget is invisible unless Cloudflare needs a click: give its token a few seconds to arrive.
+        for (let i = 0; i < 25 && !turnstileToken && window.turnstile; i++) {
+          await new Promise((r) => setTimeout(r, 200));
+        }
         if (turnstileToken) payload.turnstileToken = turnstileToken;
         const res = await fetch(`${apiBase}/api/pilot-leads`, {
           method: 'POST',
@@ -453,7 +459,7 @@
         if (!saved) {
           const data = await res.json().catch(() => ({}));
           if (data && data.code === 'turnstile_failed') {
-            failure = 'No pudimos verificar que eres una persona. Recarga la página e intenta de nuevo.';
+            failure = 'No pudimos verificar que eres una persona. Completa la verificación que aparece e intenta de nuevo.';
           } else if (res.status === 429) {
             failure =
               data && typeof data.error === 'string' && data.error
